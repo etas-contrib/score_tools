@@ -27,6 +27,16 @@ codeql_analysis(
     targets = ["//sample:test_helper"],
 )
 
+# CodeQL's own code scanning queries together with a coding standard.
+codeql_analysis(
+    name = "codeql_code_scanning",
+    suites = [
+        "misra-cpp:misra-cpp-default",
+        "cpp-queries:cpp-code-scanning",
+    ],
+    targets = ["//sample:security"],
+)
+
 # Both C++ targets together, the way a module analyses its production code:
 # the testonly target is excluded by default.
 codeql_analysis(

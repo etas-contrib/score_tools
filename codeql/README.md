@@ -22,8 +22,8 @@
 
 `codeql_analysis` defines a `bazel run` target that analyses C/C++ code with
 CodeQL and the [CodeQL Coding Standards](https://github.com/github/codeql-coding-standards):
-MISRA C++:2023 by default, and AUTOSAR C++ or CERT C++ on request
-([Rule sets](#rule-sets)).
+MISRA C++:2023 by default, and AUTOSAR C++, CERT C++ or CodeQL's own security
+queries on request ([Rule sets](#rule-sets)).
 
 - **Traced build**: the database is created by tracing a real `bazel build` of
   the given targets. CodeQL sees every compile action (see
@@ -108,15 +108,17 @@ executable of the traced build, e.g. a wrapper that adds startup options).
 ## Rule sets
 
 The rules come from the pre-compiled packs of the pinned
-[CodeQL Coding Standards release](https://github.com/github/codeql-coding-standards/releases).
-`suites` selects any suite of any of these packs; all suites run in one pass
-over the database and end up in one SARIF.
+[CodeQL Coding Standards release](https://github.com/github/codeql-coding-standards/releases)
+and from `cpp-queries`, the pack with CodeQL's own C/C++ queries in the pinned
+CodeQL bundle. `suites` selects any suite of any of these packs; all suites run
+in one pass over the database and end up in one SARIF.
 
 | Pack | Standard | Suites (`codeql-suites/`) |
 | --- | --- | --- |
 | `misra-cpp` | MISRA C++:2023 | `misra-cpp-default`, `-mandatory`, `-required`, `-advisory`, `-single-translation-unit` |
 | `autosar-cpp` | AUTOSAR C++ (R22-11) | `autosar-default`, `-required`, `-advisory`, `-audit`, `-single-translation-unit` |
 | `cert-cpp` | SEI CERT C++ (2016) | `cert-cpp-default`, `-l1`, `-l2`, `-l3`, `-single-translation-unit` |
+| `cpp-queries` | None: security and quality queries of CodeQL | `cpp-code-scanning` (the default of GitHub Code Scanning), `cpp-security-extended`, `cpp-security-and-quality` |
 
 The table shows the main suites of release 2.63.0, `-l1` standing for
 `cert-cpp-l1` and so on. A suite that a pack lacks fails the run before the
@@ -143,9 +145,16 @@ query-filters:
       id: cpp/misra/goto-statement-should-not-be-used
 ```
 
-Bazel downloads only the packs that `suites` names. Deviations and guideline
-recategorizations of `coding-standards.yml` apply to every standard. MISRA C
-and CERT C are [not supported yet](https://github.com/eclipse-score/tools/issues/118).
+Bazel downloads only the packs that `suites` names. `cpp-queries` needs no
+download of its own. Do not select its legacy suites `cpp-lgtm` and
+`cpp-lgtm-full`: they also evaluate suppression comments in the source, for the
+findings of all suites, and the compliance summary would count these as
+deviations.
+
+Deviations and guideline recategorizations of `coding-standards.yml` apply to
+every standard. The compliance reports cover the coding standards; findings of
+`cpp-queries` are only in the SARIF. MISRA C and CERT C are
+[not supported yet](https://github.com/eclipse-score/tools/issues/118).
 
 ## CI and GitHub Code Scanning
 

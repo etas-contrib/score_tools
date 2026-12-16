@@ -31,6 +31,14 @@ cc_library(
     deps = [":production"],
 )
 
+# Code with a violation of CodeQL's own queries; manual, so that only its own
+# analysis builds it.
+cc_library(
+    name = "security",
+    srcs = ["security.cpp"],
+    tags = ["manual"],
+)
+
 # Not built by //sample/..., like any manual target in a wildcard pattern; its
 # source does not compile.
 cc_library(

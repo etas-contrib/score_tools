@@ -17,3 +17,24 @@ filegroup(
     data = glob(["codeql/**"]),
     visibility = ["//visibility:public"],
 )
+
+# CodeQL's own C/C++ query pack, part of the bundle and pre-compiled.
+filegroup(
+    name = "cpp_queries",
+    srcs = glob(
+        ["codeql/qlpacks/codeql/cpp-queries/**"],
+        allow_empty = False,
+    ),
+    visibility = ["//visibility:public"],
+)
+
+# Its qlpack.yml. The glob matches exactly one file: the directory is the pack
+# version, which changes with the bundle.
+filegroup(
+    name = "cpp_queries_qlpack",
+    srcs = glob(
+        ["codeql/qlpacks/codeql/cpp-queries/*/qlpack.yml"],
+        allow_empty = False,
+    ),
+    visibility = ["//visibility:public"],
+)

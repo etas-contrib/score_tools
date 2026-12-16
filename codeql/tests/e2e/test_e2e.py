@@ -60,6 +60,8 @@ GOTO_RULE = "cpp/misra/goto-statement-should-not-be-used"
 UNION_RULE = "cpp/misra/union-keyword-used"
 LINKAGE_RULE = "cpp/misra/external-linkage-not-declared-in-header-file-misra"
 DEVIATED_RULE = "cpp/misra/unused-limited-visibility-variable"
+# A query of CodeQL's own pack, in its code scanning suite.
+FORMAT_RULE = "cpp/wrong-type-format-argument"
 
 
 @dataclass(frozen=True)
@@ -355,6 +357,36 @@ def test_no_run_has_extraction_errors(
         assert re.search(
             r"^ - 0 errors reported$", analysis.integrity_report, re.MULTILINE
         )
+
+
+# One toolchain is enough: the test is about the selection of the queries.
+@pytest.mark.parametrize("toolchain_config", ["score-gcc-12-x86_64"])
+def test_code_scanning_queries_run_together_with_a_coding_standard(
+    toolchain_config: str, tmp_path: Path
+):
+    """
+    Given a source that violates a security query of CodeQL's own pack
+    When it is analysed with the MISRA C++ suite and CodeQL's code scanning suite
+    Then one SARIF holds the rules of both packs and the finding of the security query
+    And its metrics, which only CodeQL's own pack has, refer to their rules
+    And the compliance summary still covers the coding standard
+    """
+    analysis = analyse("//:codeql_code_scanning", toolchain_config, tmp_path)
+
+    assert len(analysis.sarif["runs"]) == 1
+    run = analysis.sarif["runs"][0]
+    rules = [rule["id"] for rule in run["tool"]["driver"]["rules"]]
+    assert {GOTO_RULE, FORMAT_RULE} <= set(rules)
+    metrics = run["properties"]["metricResults"]
+    assert metrics
+    for metric in metrics:
+        assert rules[metric["rule"]["index"]] == metric["rule"]["id"]
+        assert rules[metric["ruleIndex"]] == metric["ruleId"]
+    file = "sample/security.cpp"
+    assert (
+        Finding(FORMAT_RULE, file, line_of(file, "std::printf(")) in analysis.findings
+    )
+    assert "MISRA C++:2023" in analysis.compliance_summary
 
 
 def test_the_sarif_has_a_code_scanning_category(production_alone: Analysis):

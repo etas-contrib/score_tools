@@ -95,6 +95,7 @@ def normalize_sarif_run(run: dict[str, Any]) -> None:
         # The paths of a path-problem result, each with its steps in order.
         result.get("codeFlows", []).sort(key=canonical_json)
     run.get("results", []).sort(key=ResultKey.of)
+    run.get("properties", {}).get("metricResults", []).sort(key=canonical_json)
 
 
 def canonical_json(value: object) -> str:
@@ -126,7 +127,9 @@ def sort_rules_and_artifacts(run: dict[str, Any]) -> None:
         if "parentIndex" in artifact:
             artifact["parentIndex"] = artifact_index[artifact["parentIndex"]]
 
-    for result in run.get("results", []):
+    # Metric queries, e.g. those of `cpp-queries`, have results of their own.
+    metric_results = run.get("properties", {}).get("metricResults", [])
+    for result in [*run.get("results", []), *metric_results]:
         if "ruleIndex" in result:
             result["ruleIndex"] = rule_index[result["ruleIndex"]]
         if "index" in result.get("rule", {}):
