@@ -17,6 +17,7 @@ Deviations are applied before, while the database is created (see `database`).
 
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -50,6 +51,19 @@ def recategorize_sarif(tools: Tools, config: Path, sarif: Path) -> None:
         os.replace(recategorized, sarif)
 
 
+def has_guidelines(sarif: Path) -> bool:
+    """Whether the analysis ran any query of a coding standard.
+
+    These queries have a tag `external/<standard>/obligation/<level>`.
+    """
+    return any(
+        tag.startswith("external/") and "/obligation/" in tag
+        for run in json.loads(sarif.read_text(encoding="utf-8"))["runs"]
+        for rule in run["tool"]["driver"].get("rules", [])
+        for tag in rule.get("properties", {}).get("tags", [])
+    )
+
+
 def write_analysis_report(tools: Tools, analysis: Analysis, database: Path) -> None:
     """Write the compliance reports to `analysis_reports/<analysis-name>/`.
 
@@ -75,3 +89,6 @@ def write_analysis_report(tools: Tools, analysis: Analysis, database: Path) -> N
             f"WARNING: analysis_report exited with code {result.returncode}",
             file=sys.stderr,
         )
+    if not has_guidelines(analysis.sarif):
+        # Without any guideline, the summary would say "Compliant".
+        (reports / "guideline_compliance_summary.md").unlink(missing_ok=True)
