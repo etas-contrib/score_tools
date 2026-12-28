@@ -275,7 +275,7 @@ cpp/misra/function-like-macros-defined  score/language/futurecpp/include/score/a
 cpp/misra/function-like-macros-defined  score/language/futurecpp/include/score/assert.hpp:64:0
 cpp/misra/function-like-macros-defined  score/language/futurecpp/include/score/assert.hpp:94:0
 cpp/misra/function-like-macros-defined  score/language/futurecpp/include/score/private/assert/assert_impl.hpp:77:0
-cpp/misra/function-pointer-conversion-context  score/concurrency/condition_variable.h:157:13
+cpp/misra/function-pointer-conversion-context  score/concurrency/condition_variable.h:158:13
 cpp/misra/function-pointer-conversion-context  score/concurrency/future/base_interruptible_state.h:74:9
 cpp/misra/function-pointer-conversion-context  score/concurrency/future/base_interruptible_state.h:79:16
 cpp/misra/function-pointer-conversion-context  score/language/futurecpp/include/score/expected.hpp:649:52
@@ -455,7 +455,7 @@ cpp/misra/invalid-signature-for-special-member-function  score/language/safecpp/
 cpp/misra/invalid-signature-for-special-member-function  score/language/safecpp/scoped_function/details/type_erasure_pointer.cpp:15:53
 cpp/misra/invalid-signature-for-special-member-function  score/language/safecpp/scoped_function/move_only_scoped_function.h:150:5  (2 alerts)
 cpp/misra/invalid-signature-for-special-member-function  score/language/safecpp/scoped_function/scope.h:58:12
-cpp/misra/invariant-condition  score/concurrency/condition_variable.h:160:16
+cpp/misra/invariant-condition  score/concurrency/condition_variable.h:161:16
 cpp/misra/legacy-for-statements-should-be-simple  score/concurrency/thread_pool.cpp:51:5
 cpp/misra/legacy-for-statements-should-be-simple  score/language/futurecpp/include/score/jthread.hpp:431:9  (2 alerts)
 cpp/misra/legacy-for-statements-should-be-simple  score/language/futurecpp/include/score/private/memory_resource/unsynchronized_pool_resource.hpp:270:5
@@ -481,7 +481,6 @@ cpp/misra/no-implicit-bool-conversion  score/concurrency/future/base_interruptib
 cpp/misra/no-implicit-bool-conversion  score/concurrency/future/base_interruptible_state.h:204:13
 cpp/misra/no-implicit-bool-conversion  score/concurrency/future/base_interruptible_state.h:213:17
 cpp/misra/no-implicit-bool-conversion  score/concurrency/future/base_interruptible_state.h:218:24
-cpp/misra/no-implicit-bool-conversion  score/language/futurecpp/include/score/private/functional/invoke.hpp:43:28
 cpp/misra/no-implicit-bool-conversion  score/language/futurecpp/src/stop_token.cpp:36:9
 cpp/misra/no-memory-functions-from-c-string  score/language/futurecpp/include/score/private/memory_resource/resource_adaptor.hpp:75:26
 cpp/misra/no-memory-functions-from-c-string  score/language/futurecpp/include/score/private/memory_resource/resource_adaptor.hpp:87:26
@@ -665,15 +664,21 @@ cpp/misra/uninitialized-variable  score/language/futurecpp/include/score/private
 cpp/misra/uninitialized-variable  score/result/rust/result_example_cpp.cpp:50:18
 cpp/misra/union-keyword-used  score/language/futurecpp/include/score/expected.hpp:135:5
 cpp/misra/union-keyword-used  score/language/futurecpp/include/score/expected.hpp:97:5
-cpp/misra/unnecessary-write-to-local-object  score/concurrency/condition_variable.h:125:38
-cpp/misra/unnecessary-write-to-local-object  score/concurrency/condition_variable.h:134:38
-cpp/misra/unnecessary-write-to-local-object  score/concurrency/future/base_interruptible_state.h:161:65
-cpp/misra/unnecessary-write-to-local-object  score/concurrency/future/base_interruptible_state.h:72:82
+cpp/misra/unnecessary-write-to-local-object  score/concurrency/condition_variable.h:125:44
+cpp/misra/unnecessary-write-to-local-object  score/concurrency/condition_variable.h:134:44
+cpp/misra/unnecessary-write-to-local-object  score/concurrency/future/base_interruptible_state.h:161:71
+cpp/misra/unnecessary-write-to-local-object  score/concurrency/future/base_interruptible_state.h:72:88
+cpp/misra/unnecessary-write-to-local-object  score/concurrency/future/interruptible_state.cpp:79:48
+cpp/misra/unnecessary-write-to-local-object  score/concurrency/long_running_threads_container.cpp:30:45
+cpp/misra/unnecessary-write-to-local-object  score/concurrency/thread_load_tracking/thread_load_tracking.cpp:65:44
+cpp/misra/unnecessary-write-to-local-object  score/concurrency/thread_pool.cpp:110:44
 cpp/misra/unnecessary-write-to-local-object  score/language/futurecpp/include/score/jthread.hpp:374:20
 cpp/misra/unnecessary-write-to-local-object  score/language/futurecpp/include/score/private/memory/unique_ptr.hpp:216:67
 cpp/misra/unnecessary-write-to-local-object  score/language/futurecpp/src/string.cpp:45:90
+cpp/misra/unnecessary-write-to-local-object  score/language/safecpp/scoped_function/details/scope_state.cpp:21:51
+cpp/misra/unnecessary-write-to-local-object  score/language/safecpp/scoped_function/details/scope_state.h:69:56
 cpp/misra/unnecessary-write-to-local-object  score/os/utils/interprocess/interprocess_conditional_variable.cpp:22:24
-cpp/misra/unreachable-statement  score/concurrency/condition_variable.h:178:9
+cpp/misra/unreachable-statement  score/concurrency/condition_variable.h:179:9
 cpp/misra/unreachable-statement  score/language/futurecpp/include/score/jthread.hpp:478:9
 cpp/misra/unreachable-statement  score/language/futurecpp/include/score/jthread.hpp:482:13
 cpp/misra/unreachable-statement  score/language/futurecpp/include/score/jthread.hpp:487:9
@@ -713,7 +718,7 @@ cpp/misra/unsigned-operation-with-constant-operands-wraps  score/language/future
 cpp/misra/unsigned-operation-with-constant-operands-wraps  score/language/futurecpp/src/memory_resource.cpp:44:47
 cpp/misra/unsigned-operation-with-constant-operands-wraps  score/language/futurecpp/src/stop_token.cpp:56:28
 cpp/misra/unsigned-operation-with-constant-operands-wraps  score/language/futurecpp/src/string.cpp:59:19
-cpp/misra/unused-limited-visibility-function  score/concurrency/condition_variable.h:319:10
+cpp/misra/unused-limited-visibility-function  score/concurrency/condition_variable.h:322:10
 cpp/misra/unused-limited-visibility-function  score/concurrency/future/base_interruptible_future.h:260:17
 cpp/misra/unused-limited-visibility-function  score/concurrency/future/base_interruptible_future.h:271:17
 cpp/misra/unused-limited-visibility-function  score/concurrency/future/base_interruptible_future.h:279:17

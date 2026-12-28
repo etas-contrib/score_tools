@@ -1,7 +1,7 @@
 {
   "baselibs": {
     "repository": "eclipse-score/baselibs",
-    "commit": "36be5f8867c6a12e9594f1d06eeb285e82abb8c1"
+    "commit": "c19acfeb16c3ca5acb39051c363f51534cb24971"
   },
   "communication": {
     "repository": "eclipse-score/communication",
@@ -9,6 +9,6 @@
   },
   "persistency": {
     "repository": "eclipse-score/persistency",
-    "commit": "b2a07bc14b6715d51b07811907ce6fb8de345ada"
+    "commit": "cb489ddb15aacb2d7fad3620e46e5deb665544ae"
   }
 }

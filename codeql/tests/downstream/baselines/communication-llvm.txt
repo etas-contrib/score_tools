@@ -32,13 +32,8 @@ cpp/misra/implicit-declaration-of-copy-constructor  score/memory/shared/i_shared
 cpp/misra/implicit-declaration-of-copy-constructor  score/memory/shared/managed_memory_resource.h:42:7  (2 alerts)
 cpp/misra/implicit-declaration-of-copy-constructor  score/memory/shared/polymorphic_offset_ptr_allocator.h:30:7  (2 alerts)
 cpp/misra/implicit-declaration-of-copy-constructor  score/memory/shared/typedshm/typedshm_wrapper/typed_memory.h:37:7  (2 alerts)
-cpp/misra/inherited-overridable-member-function  score/message_passing/client_connection.h:43:50
-cpp/misra/inherited-overridable-member-function  score/message_passing/client_connection.h:45:82
-cpp/misra/inherited-overridable-member-function  score/message_passing/client_connection.h:49:50
-cpp/misra/inherited-overridable-member-function  score/message_passing/client_connection.h:56:10
-cpp/misra/inherited-overridable-member-function  score/message_passing/unix_domain/unix_domain_engine.h:107:50
-cpp/misra/inherited-overridable-member-function  score/message_passing/unix_domain/unix_domain_server.h:42:54
-cpp/misra/inherited-overridable-member-function  score/message_passing/unix_domain/unix_domain_server.h:44:54
+cpp/misra/inherited-overridable-member-function  score/memory/shared/shared_memory_factory_impl.h:62:10
+cpp/misra/inherited-overridable-member-function  score/memory/shared/shared_memory_factory_impl.h:64:10
 cpp/misra/inherited-overridable-member-function  score/message_passing/unix_domain/unix_domain_server.h:79:50
 cpp/misra/int-to-pointer-cast-prohibited  score/memory/shared/new_delete_delegate_resource.cpp:76:12
 cpp/misra/int-to-pointer-cast-prohibited  score/memory/shared/new_delete_delegate_resource.cpp:95:12
@@ -62,11 +57,11 @@ cpp/misra/no-implicit-bool-conversion  score/message_passing/log/log.h:31:12
 cpp/misra/no-pointer-to-integral-cast  score/memory/shared/pointer_arithmetic_util.cpp:107:12
 cpp/misra/no-pointer-to-integral-cast  score/memory/shared/pointer_arithmetic_util.cpp:121:37
 cpp/misra/no-signedness-change-from-promotion  score/memory/shared/shared_memory_factory_impl.cpp:117:82
-cpp/misra/noexcept-function-should-not-propagate-to-the-caller  score/memory/shared/shared_memory_factory_impl.cpp:128:6  (2 alerts)
+cpp/misra/noexcept-function-should-not-propagate-to-the-caller  score/memory/shared/shared_memory_factory_impl.cpp:128:6  (3 alerts)
 cpp/misra/noexcept-function-should-not-propagate-to-the-caller  score/memory/shared/shared_memory_factory_impl.cpp:175:6  (3 alerts)
 cpp/misra/noexcept-function-should-not-propagate-to-the-caller  score/memory/shared/shared_memory_factory_impl.cpp:229:6  (3 alerts)
-cpp/misra/noexcept-function-should-not-propagate-to-the-caller  score/memory/shared/shared_memory_factory_impl.cpp:267:6  (3 alerts)
-cpp/misra/noexcept-function-should-not-propagate-to-the-caller  score/memory/shared/shared_memory_factory_impl.cpp:355:6
+cpp/misra/noexcept-function-should-not-propagate-to-the-caller  score/memory/shared/shared_memory_factory_impl.cpp:267:6  (4 alerts)
+cpp/misra/noexcept-function-should-not-propagate-to-the-caller  score/memory/shared/shared_memory_factory_impl.cpp:355:6  (2 alerts)
 cpp/misra/non-explicit-conversion-member  score/memory/shared/offset_ptr.h:191:5
 cpp/misra/non-explicit-conversion-member  score/memory/shared/offset_ptr.h:255:5
 cpp/misra/non-explicit-conversion-member  score/memory/shared/offset_ptr.h:385:0
@@ -82,6 +77,8 @@ cpp/misra/non-static-member-not-init-before-use  score/memory/shared/offset_ptr.
 cpp/misra/non-static-member-not-init-before-use  score/memory/shared/offset_ptr.h:399:0
 cpp/misra/non-static-member-not-init-before-use  score/memory/shared/offset_ptr.h:406:0
 cpp/misra/non-static-member-not-init-before-use  score/memory/shared/offset_ref.h:76:14
+cpp/misra/non-static-member-not-init-before-use  score/memory/shared/shared_memory_resource.h:140:5  (3 alerts)
+cpp/misra/non-static-member-not-init-before-use  score/memory/shared/shared_memory_resource.h:156:5  (3 alerts)
 cpp/misra/nullptr-not-the-only-form-of-the-null-pointer-constant  score/message_passing/unix_domain/unix_domain_socket_address.h:46:23
 cpp/misra/numeric-assignment-type-mismatch  score/message_passing/log/logging_callback.cpp:73:31
 cpp/misra/object-used-while-in-potentially-moved-from-state  score/message_passing/client_send_queue.cpp:213:21
@@ -110,69 +107,74 @@ cpp/misra/signed-integer-overflow  score/message_passing/client_connection.cpp:2
 cpp/misra/signed-integer-overflow  score/message_passing/client_connection.cpp:245:55
 cpp/misra/signed-integer-overflow  score/message_passing/client_connection.cpp:254:47
 cpp/misra/type-aliases-declaration  score/memory/shared/i_shared_memory_resource.h:70:32
+cpp/misra/type-aliases-declaration  score/memory/shared/i_shared_memory_resource.h:78:32
 cpp/misra/type-aliases-declaration  score/memory/shared/lock_file.h:66:17
 cpp/misra/type-aliases-declaration  score/memory/shared/memory_region_map.cpp:294:51  (2 alerts)
 cpp/misra/type-aliases-declaration  score/memory/shared/memory_region_map.cpp:294:8  (2 alerts)
 cpp/misra/type-aliases-declaration  score/memory/shared/memory_region_map.h:90:17  (2 alerts)
-cpp/misra/type-aliases-declaration  score/memory/shared/memory_resource_registry.cpp:109:6
+cpp/misra/type-aliases-declaration  score/memory/shared/memory_resource_registry.cpp:109:6  (2 alerts)
 cpp/misra/type-aliases-declaration  score/memory/shared/memory_resource_registry.h:95:39
 cpp/misra/type-aliases-declaration  score/memory/shared/offset_ptr.h:292:68
 cpp/misra/type-aliases-declaration  score/memory/shared/offset_ptr.h:303:71
 cpp/misra/type-aliases-declaration  score/memory/shared/offset_ptr.h:539:46  (3 alerts)
 cpp/misra/type-aliases-declaration  score/memory/shared/offset_ptr.h:555:100  (3 alerts)
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_factory.h:138:84
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_factory_impl.cpp:178:84
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_factory_impl.cpp:232:93
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_factory_impl.h:43:74
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_factory_impl.h:49:83
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_factory_impl.h:55:77
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:1009:46
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:1069:46
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:357:30
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:378:30
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:403:30
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:422:30
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:458:69
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:497:35
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:551:35
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:575:35
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:600:35
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:615:6
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:841:6  (2 alerts)
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:897:21
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:908:9  (2 alerts)
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.cpp:910:13  (2 alerts)
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:105:24  (2 alerts)
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:157:51
-cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:197:33
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:224:50
-cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:263:32
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:264:34
-cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:287:32
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:288:34
-cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:310:32
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:311:34
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:328:34
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:333:50
-cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:335:84
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:339:50
-cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:341:90
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:352:50
-cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:360:86
-cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:386:30
+cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:390:17
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:405:50
-cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:406:55
 cpp/misra/type-aliases-declaration  score/memory/shared/shared_memory_resource.h:429:50
 cpp/misra/type-aliases-declaration  score/memory/shared/typedshm/typedshm_wrapper/typed_memory.cpp:117:46
-cpp/misra/type-aliases-declaration  score/memory/shared/typedshm/typedshm_wrapper/typed_memory.cpp:73:46
-cpp/misra/type-aliases-declaration  score/memory/shared/typedshm/typedshm_wrapper/typed_memory.h:89:50  (2 alerts)
+cpp/misra/type-aliases-declaration  score/memory/shared/typedshm/typedshm_wrapper/typed_memory.h:89:50
 cpp/misra/type-aliases-declaration  score/memory/shared/typedshm/typedshm_wrapper/typed_memory.h:92:44
 cpp/misra/type-aliases-declaration  score/memory/shared/typedshm/typedshm_wrapper/typed_memory.h:97:50  (2 alerts)
 cpp/misra/type-aliases-declaration  score/message_passing/client_connection.cpp:109:46
 cpp/misra/type-aliases-declaration  score/message_passing/client_connection.cpp:92:46
 cpp/misra/type-aliases-declaration  score/message_passing/client_connection.h:43:50
 cpp/misra/type-aliases-declaration  score/message_passing/client_connection.h:49:50
-cpp/misra/type-aliases-declaration  score/message_passing/client_connection.h:98:20
 cpp/misra/type-aliases-declaration  score/message_passing/client_send_queue.cpp:164:29
 cpp/misra/type-aliases-declaration  score/message_passing/client_send_queue.cpp:299:29
 cpp/misra/type-aliases-declaration  score/message_passing/client_send_queue.cpp:61:29
-cpp/misra/type-aliases-declaration  score/message_passing/client_send_queue.cpp:98:30
 cpp/misra/type-aliases-declaration  score/message_passing/client_send_queue.h:41:16  (2 alerts)
 cpp/misra/type-aliases-declaration  score/message_passing/client_send_queue.h:42:16  (2 alerts)
-cpp/misra/type-aliases-declaration  score/message_passing/client_send_queue.h:43:17  (2 alerts)
-cpp/misra/type-aliases-declaration  score/message_passing/client_send_queue.h:62:23
 cpp/misra/type-aliases-declaration  score/message_passing/client_send_queue.h:68:16  (2 alerts)
 cpp/misra/type-aliases-declaration  score/message_passing/client_send_queue.h:75:15
 cpp/misra/type-aliases-declaration  score/message_passing/i_shared_resource_engine.h:33:21
 cpp/misra/type-aliases-declaration  score/message_passing/log/log_on_timeout.h:95:28
 cpp/misra/type-aliases-declaration  score/message_passing/log/logging_callback.h:39:17  (2 alerts)
+cpp/misra/type-aliases-declaration  score/message_passing/unix_domain/unix_domain_engine.h:107:50  (2 alerts)
 cpp/misra/type-aliases-declaration  score/message_passing/unix_domain/unix_domain_engine.h:144:37
 cpp/misra/type-aliases-declaration  score/message_passing/unix_domain/unix_domain_engine.h:145:50
 cpp/misra/type-aliases-declaration  score/message_passing/unix_domain/unix_domain_engine.h:149:43
-cpp/misra/type-aliases-declaration  score/message_passing/unix_domain/unix_domain_server.cpp:172:21
-cpp/misra/type-aliases-declaration  score/message_passing/unix_domain/unix_domain_server.h:80:25
 cpp/misra/unused-limited-visibility-function  score/memory/shared/offset_ptr.h:442:6
 cpp/misra/unused-limited-visibility-function  score/memory/shared/offset_ptr.h:460:6
 cpp/misra/unused-limited-visibility-function  score/memory/shared/offset_ptr.h:492:6
